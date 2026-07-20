@@ -157,7 +157,7 @@ const updateStudent = async (req, res) => {
 
     try {
 
-
+        
         const student = await Student.findByPk(req.params.id);
 
 
