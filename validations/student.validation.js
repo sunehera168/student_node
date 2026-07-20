@@ -30,3 +30,4 @@ const createStudentValidation = [
 module.exports = {
     createStudentValidation
 };
+

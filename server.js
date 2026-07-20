@@ -1,6 +1,8 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const sequelize = require("./config/database");
+const swaggerUi = require("swagger-ui-express");
+const swaggerSpec = require("./config/swagger");
 
 dotenv.config();
 
@@ -9,7 +11,9 @@ dotenv.config();
 require("./models/student.model");
 const app = express();
 app.use(express.json());
+
 const studentRoutes = require("./routes/student.routes");
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use("/api", studentRoutes);
 app.get("/", (req, res) => {
     res.json({
@@ -36,3 +40,22 @@ sequelize.sync()
     .catch((err) => {
         console.error("Database connection failed:", err);
     });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
