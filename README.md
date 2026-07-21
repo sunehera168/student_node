@@ -1,4 +1,4 @@
-Student Management REST API
+##Student Management REST API
 
 A RESTful API built with Node.js, Express.js, Sequelize, and SQLite for managing student records. The project complete CRUD operations, pagination, search functionality, input validation, and interactive API documentation using Swagger(OpenAPI).
 
