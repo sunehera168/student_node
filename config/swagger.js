@@ -6,7 +6,7 @@ const options = {
         info: {
             title: "Student Management API",
             version: "1.0.0",
-            description: "REST API for Student Management System"
+            description: "RESTful API for Student Management"
         }
     },
 

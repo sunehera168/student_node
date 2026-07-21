@@ -76,7 +76,7 @@ router.post(
 
 
 // Get all stu
-// Get all students
+
 
 /**
  * @swagger
@@ -155,6 +155,52 @@ router.get(
 
 // Update
 
+/**
+ * @swagger
+ * /api/students/{id}:
+ *   put:
+ *     summary: Update a student by ID
+ *     tags:
+ *       - Students
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *           example: 1
+ *         description: Student ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 example: Sune Hera
+ *               email:
+ *                 type: string
+ *                 example: sunehera0452@gmail.com
+ *               phone:
+ *                 type: string
+ *                 example: "01878090008"
+ *               date_of_birth:
+ *                 type: string
+ *                 example: "2001-08-10"
+ *               address:
+ *                 type: string
+ *                 example: Barishal
+ *     responses:
+ *       200:
+ *         description: Student updated successfully
+ *       404:
+ *         description: Student not found
+ *       500:
+ *         description: Server error
+ */
+
 router.put(
     "/students/:id",
     updateStudent
@@ -164,10 +210,34 @@ router.put(
 
 // Delete
 
+/**
+ * @swagger
+ * /api/students/{id}:
+ *   delete:
+ *     summary: Delete a student by ID
+ *     tags:
+ *       - Students
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *           example: 1
+ *         description: Student ID
+ *     responses:
+ *       200:
+ *         description: Student deleted successfully
+ *       404:
+ *         description: Student not found
+ *       500:
+ *         description: Server error
+ */
 router.delete(
     "/students/:id",
     deleteStudent
 );
+
 
 
 module.exports = router;
